@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>双人戏导演规则 · 两条路</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#faf7ef;--ink:#183832;--red:#a33e2a;--line:#c8cdc3;--mute:#576a60}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(94%,930px);margin:0 auto;padding:24px 22px 50px}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{font-size:14px;letter-spacing:.1em;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0}
+header b{color:var(--red)}.title,h1,h2{font-family:"Songti SC",STSong,serif;font-weight:bold}h1{font-size:clamp(38px,4.8vw,59px);margin:.09em 0 .34em;line-height:1.18}h2{margin:0 0 10px;font-size:26px}p{margin:0 0 15px}
+.stage{display:grid;grid-template-columns:minmax(240px,min(42%,39vh)) 1fr;gap:clamp(26px,6vw,70px);align-items:center;padding:30px 0}video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#d6e0d5;box-shadow:0 6px 24px #182b2120;border:1px solid #16332a24}button,select{color:inherit;font:inherit;cursor:pointer;border-radius:3px;background:none;border:1px solid #95a69b;padding:9px 14px}button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #cb712a;outline-offset:3px}
+button:hover{background:#e4eadd}button[aria-pressed="true"],button.go{background:var(--ink);border-color:var(--ink);color:white}
+.controls{display:flex;gap:9px;margin:17px 0 12px}.controls button{flex:1;white-space:nowrap;font-weight:600}.controls button span{font-size:12px;opacity:.9;margin-left:4px}
+button.go{padding:10px 15px;flex:1}button.replay{color:var(--red);border-color:#ba6954;flex:1.1}.k,small,figcaption,footer{color:var(--mute);font-size:14px;letter-spacing:.02em}
+small{color:var(--red);font-weight:600;letter-spacing:.1em}label{cursor:pointer}input{accent-color:var(--ink);width:16px;height:16px;vertical-align:middle}
+#meter{color:var(--red);font-weight:500;font-variant-numeric:tabular-nums}details{border-top:1px solid var(--line);padding:10px 0 12px}summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:17px}details[open] summary{color:var(--red)}
+.study{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding:16px 0 12px}.duet{display:grid;grid-template-columns:1fr 1fr;gap:8px}figure{margin:0}figure img{display:block;width:100%;height:auto}figcaption{margin:4px auto;text-align:center}table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;margin:0 0 15px;text-align:left}td,th{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-size:14px}td:first-child{font-weight:600;color:var(--red);white-space:nowrap}
+textarea{width:100%;resize:vertical;min-height:80px;font:inherit;border:1px solid var(--line);padding:10px;background:#fffefa;border-radius:4px;color:inherit}#result{padding:7px 0;color:var(--red);white-space:pre-wrap}footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:720px){main{width:min(100%,520px);padding:12px 18px 28px}.stage,.study{display:flex;flex-direction:column;gap:14px;padding:14px 0}.stage>div{width:100%}video{width:min(100%,31svh);min-width:204px;margin:0 auto}.title{font-size:21px}h1{font-size:32px;display:inline-block;margin:0 0 6px}small{display:none}header{font-size:12px;padding:7px 0}body{font-size:15px;line-height:1.64}.controls{margin:10px 0}.controls button{padding:9px 6px}button{padding:8px 9px}#intro{margin-bottom:6px}.k,footer{font-size:13px}footer{flex-wrap:wrap}table{font-size:14px}.study{padding-top:2px}.duet{max-width:385px}summary{font-size:16px}}
+:root{color-scheme:light}body{overflow-wrap:anywhere}a{color:#235747;text-underline-offset:4px}header a{font-size:14px}video{background:#d6e0d5;max-height:78svh} .stage{grid-template-columns:minmax(240px,min(43%,40vh)) 1fr}.controls button,.actions a,.actions button{touch-action:manipulation;min-height:44px} .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;padding:8px 6px;white-space:nowrap}.actions a{flex:1;padding:8px 4px;text-align:center;border:1px solid var(--line);text-decoration:none;border-radius:3px}.actions a:hover{border-color:var(--ink)}.extras {font-size:14px;margin:12px 0 0;display:flex;gap:8px 18px;flex-wrap:wrap} .controls{margin:13px 0 10px}.playlabel{margin:11px 0 4px}#info{color:#923523;font-size:14px;line-height:1.6}#info:empty{display:none}#viewer{scroll-margin-top:8px}#meter{white-space:nowrap}#share{display:grid;grid-template-columns:124px 1fr;align-items:center;gap:22px}#share img{width:100%;height:auto}#share p{margin:0;user-select:all;-webkit-user-select:all}.downloads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 20px}.downloads a{text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0}.downloads em{font-style:normal;display:block;color:var(--mute);font-size:13px}.text-btn{padding:3px 0;color:var(--red);text-decoration:underline;text-underline-offset:4px;border:none}summary{cursor:pointer}.meta{display:flex;justify-content:space-between;gap:7px;align-items:center;font-size:14px;margin-top:5px}#film[aria-pressed=true]{background:var(--red);border-color:var(--red)}.credits{max-width:720px;margin:0 auto}.credits h1{font-size:clamp(29px,5vw,45px);margin:24px 0}.credits h2{font-size:22px;margin:24px 0 12px}.credits p{margin-bottom:16px}.credits pre{white-space:pre-wrap}.credits :is(code,pre){overflow-wrap:anywhere;word-break:break-word}.credits td:first-child{white-space:normal;min-width:4em}.credits tr td{padding:8px 5px}.credits table{font-size:15px}.credits .block{margin:25px 0}.credits section{padding-bottom:16px}p#intro{margin-bottom:10px}
+@media(max-width:720px){.stage{gap:12px}.stage video{width:min(100%,30vh);width:min(100%,30svh);min-width:175px}.stage{padding:12px 0 16px}.stage h1{display:none}header{padding:9px 0;font-size:14px}header a{font-size:13px}.controls{margin:10px 0}.meta{font-size:13px}#intro{margin:0;line-height:1.5;font-size:15px}.actions{gap:9px}.extras{margin:7px 0 0;gap:8px 14px}.actions button{font-size:15px}.controls button{min-height:42px}#share{grid-template-columns:93px 1fr;gap:13px}#share p{font-size:13px}.downloads{grid-template-columns:1fr;gap:0}.credits table{font-size:13px}.k{line-height:1.6}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="《两条路》竖屏短漫。点选三种剪法，或观看 42 秒完整试剪。">
+<meta name="theme-color" content="#faf7ef"><meta property="og:title" content="牵手之前 · 两条路">
+<meta property="og:image" content="https://bergman97979.github.io/zhou-stories/two-roads/images/poster.jpg"><meta property="og:description" content="同一场戏，三种剪法。">
+<link rel="icon" href="images/poster.jpg"></head>
+<body><main class="credits"><header><a href="./">‹ 三版试映</a><a href="./?v=film">42 秒完整试剪</a></header><section id="main">
+
+
+<h1>周先生 · 双人戏导演</h1>
+<p>先辨认这场戏最值得看的一个选择，给它留位置。只做用户要的阶段。问意见就给判断和依据，排分镜就交付能画的格子，要求试剪或制片才进入相应制作。不把设想当成已拍到的动作。</p>
+<h2>读戏</h2>
+<ul>
+<li>在心里补完两句话。开始时观众以为谁会做什么？哪一个准确的动作、用词或迟疑，会让观众改口？找不到反转也可以只拍相处的过程。保留原文的结局、台词、说话人、语气和未解之处。</li>
+<li>分别想想角色和读者知道什么。男主凭什么行动，女主在什么时候能看见，读者是否可以先发现？异地时只让实际发送的消息、照片或电话把事实带到对面。未说出口的话可以让观众看见，不能让对方接住。保留原文已定的因果和先后。可以晚一点让观众看见事实，别让事情本身换了顺序。</li>
+<li>让他有分寸。先找到他观察到的细节，再决定他为什么出手、为什么及时收住。让她也有自己的目的。她可以发起、拒绝、改变办法，或什么也不做。不要用含羞、被挽留、反向照顾替换原意。沉默和身高差不能替人作决定。</li>
+<li>构思时试想把焦点从说话者换到听者，或从脸换到正在做的事。选择能让人读出两个人性格的拍法。只在确有取舍或用户想比较时展示备选。</li>
+</ul>
+<h2>摆人和物</h2>
+<p>优先参照《把故事留在上海》的旁观视角。先找一个路人真能站住的地方，平视或自然侧前方，能同时看清两人的距离、目光与手。两人同行也可从后侧看。画风变暖时，机位仍可不动。只有要让观众和人物同时发现同一件事，才考虑短暂的主观画面，交代过谁在看再进入，出来给反应。</p>
+<ul>
+<li><strong>一格能定住。</strong> 先说清定格那一瞬到底画什么。把已经发生的动作留在物件位置、衣褶、空位、亮暗或手的受力里。若一句用了好几个「再、然后、终于」，试着按下暂停键。不能在同一瞬间画出来，就另分格、交给文字或省去能推断的部分。格数有限时守住原有格数。</li>
+<li><strong>能接上。</strong> 把画面左右和角色本人的左右手分开记。想象从角色眼睛看过去，注意到的细节是否被肩、身体、桌沿挡住？若被挡，让线索延伸到角色能看到的一侧，或重排站位。上一格谁握着什么、哪只手能动？下一格谁接住重量、谁松开？两手相遇或分开时，既看得到当事人，也看得出方向。避免空手凭空变握、重量悬空、换轴后人或物无故换边。道具出画不等于丢失。透过玻璃或反射看时先核对观察位置。</li>
+<li><strong>观众看哪里。</strong> 脸、手、字三处若同时变化，先取最重要的一处。让上一格的目光或动作把人带到下一格的变化上。手的归属不清，保留一截袖口到手腕的连续轮廓，或退回双人景。接触处按手机尺寸看一眼，托、点、拉、握哪一种最像？若读错了，先改掌心方向和受力处。脸上的反应已说明意思时，不必再切到道具解释一遍。</li>
+</ul>
+<h2>决定补、留、删</h2>
+<p>先在脑中放一次最省的版本。观众能从结果推断过程，且推断不损失选择、分寸或幽默时，直接切。若两种相反的解读都成立，找到能排除误读的最小差别。可能只需改变目光落点、手指是否还用力、另一人有没有让开。确实缺了决定才试补一格。补画引起脸、比例、道具或背景跳变时，先比较保留原剪的代价。</p>
+<ul>
+<li>短句落下时镜头可以留在听者身上。长句看完还有必要看的动作，给动作单独留时间。先估有效读字区间，再排反应。淡入淡出、界面遮挡和切镜都可能缩短它。停顿是让观众发现某件事的时间。只重复已有信息时就收短。</li>
+<li>气泡的尾巴要指得清。异地消息不要让手机所在画格的人看起来在说对方的台词。画面规格、帧率、原画数量、对白和时长以本次委托为准。只有现成画时，先看结果已经画在哪里，再把前一格的最后几个字安排在附近。看不到素材时写明构图假设，不要把重绘当作剪辑。限定总长时给出连续、不重叠的起止点，说明新时间从哪一拍借来。</li>
+<li>有分歧时先试一个变量。优先比较同一动作前后，固定画风、声音、总长与其余剪点。只有两者都看过才谈优劣。要测时长、比较剪法或吸收反馈时读 <a href="#review">试剪和复盘</a>。需要实例时读 <a href="#examples">两场戏的不同取舍</a>。</li>
+</ul>
+<h2>人物和声音</h2>
+<p>本项目用 DDLG 指以黑白时装速写为主的成年人关系戏。两人为同龄、无亲属关系的成年人，自愿约定称呼。男主是身高 190 厘米、瘦高有力量的蒙古族男性，女主 160 厘米、自然成年体型。同地新画先在同一地面、相近景深校准 30 厘米身高差。旧稿、坐姿和错位画面不能仅凭头顶差宣称达标。</p>
+<p>沿用该篇原画的辨识点。银发圆眼镜和红发带属于已有的一组造型。保留男主的肩背、侧脸和用手习惯，女主可以淡化五官，仍要有明确视线和动作。日常铺垫可简笔，锋利感交给时装速写，温柔时可用水彩。借 Vivian 的光色与空间时，缩成灰度小图仍应看懂事件。</p>
+<p>对白用字。全片声音默认仅背景音乐，无配音、拟音。无字画格可以有音乐。保留用户提供的原文旁白，不用新旁白解释表情。</p>
+<h2>交付前</h2>
+<p>先静音按正常速度读，检查气泡遮挡、最后一字和下一动作。再遮住对白看一次，判断谁决定、谁回应。若笑点靠用词成立，只要求动作和人物归属看得懂。最后听音乐是否替人物过早下了结论。未实际执行的环节标作待验。</p>
+<p>分镜以每格一个看得见的瞬间为主，按需写字的出现与消失、机位、切镜理由。审片先说版本和时间原点，指出一处最有价值的修改和一处值得保留的东西。区分影片观察、剪辑方案和观众反馈。给用户看作品和最重要的取舍，不必展示整套检查过程。</p>
+</section>
+
+<section id="examples">
+
+<h1>两场戏的不同取舍</h1>
+<h2>《两条路》 · 观众需要看到他做了什么</h2>
+<p>她说「走四十分钟的。」这句话选了路，留下的那只手还在等他回答。</p>
+<p>以下时间来自 42 秒的《两条路》旁观试剪和本次另存的《接住她的手》试剪。按每秒 30 帧，从第一帧起算。分镜变化以画面为准。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>观众看到的事</th>
+<th>为什么留在这里</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>29.30 至 32.03 秒</td>
+<td>她递出本子。</td>
+<td>先给她一个伸手的日常理由。</td>
+</tr>
+<tr>
+<td>32.03 至 33.60 秒</td>
+<td>本子已在他右手。她的手却还摊着。他低头看。</td>
+<td>她看着他的脸，他看她的手。让人自己发现她在等。</td>
+</tr>
+<tr>
+<td>33.60 至 35.83 秒</td>
+<td>她的选路对白出现。</td>
+<td>不换机位。把读者的视线带回两人中间。</td>
+</tr>
+<tr>
+<td>35.83 至 36.43 秒</td>
+<td>新的一格里，他戴表的左手从下方接住她的手，视线仍向下。</td>
+<td>在这个版本里先让手回答。</td>
+</tr>
+<tr>
+<td>36.43 至 38.03 秒</td>
+<td>牵着的手已经放低。两个人抬眼相视。</td>
+<td>给他回应后的那点笑。随后切到背影。</td>
+</tr>
+</tbody></table>
+<p>第一张补画让他的指尖从上方弯下来，小图里像在点她的手。第二张把他的手腕放得稍低，由手掌托住。其余画面关系尽量保持。接触点和受力方向改变了动作含义。</p>
+<p>保留了三种剪法，分配的是同一段 2.20 秒。直切留 2.20 秒对望。短停给托手 0.30 秒，余 1.90 秒对望。长停给托手 0.60 秒，余 1.60 秒对望。这一次试用长停。下个故事若观众要看的是突然对上眼的意外，直切可能更好。两手收紧、一起放低的过程仍由观众补全。原画切到对望时桥的高度有跳变，复用本例时不要把背景跳变当作风格。</p>
+<h2>《三张试香纸》 · 观众可以晚一点知道她看穿了什么</h2>
+<p>以下是文字提案，未拍成新片。两人在不同房间，各自只能看到确实收到的内容。</p>
+<ol>
+<li>她的笔记本屏幕已黑。她靠回椅背，发出「你呢？」。留住电脑，这样人们记得她刚刚照做了。</li>
+<li>他从手机上稍稍抬眼，回「我怎么了？」。只露书桌边缘。若现在给桌面全景，观众会抢在她前面说出答案。</li>
+<li>切桌面。三张纸仍摊在灯下。她的来信是「你那三张试香纸，今晚已经闻了多少遍了？」。从侧上方看，他的食指停在 03 号纸柄旁。这个动作是拍法建议。让人读完字，别一边读一边抢看他的笑。</li>
+<li>眼镜已搁在书边。他靠回椅背，忍不住笑了。省掉摘眼镜和抽纸的过程。她刚才听了他的话，现在轮到他停下来。</li>
+</ol>
+<p>两场戏一个补、一个省。若去掉某个动作，观众是否还看得出是谁改变了谁的下一步？</p>
+</section>
+
+<section id="review">
+
+<h1>试剪和复盘</h1>
+<h2>同一场戏怎样比</h2>
+<p>先把争论写成能看见的结果，例如「我能分清是谁主动走近的吗？」或者「读完最后一个字还赶得上看她的决定吗？」原剪始终单独保留。先试删、延后文字、改变切点等成本低的方式，按需要才补画。不要用新配乐替某一剪争取好感。</p>
+<p>以同一段时间、同一条音轨和正常速度比较，先后各单放一次，最后才看并排或逐格。第一遍不透露预期答案，问对方能复述什么和从哪里看出来。角色的情绪可有几种理解，关键事实不能被读反。发现误读后回到误读出现的第一格。视线跑掉先看构图，先读到答案先改字的入点，缺了个人选择再看是否补动作。缩略图不能证明某一帧发生了什么。</p>
+<p>静止也可以是有效表演。固定画面里，等待回复、读完字后重新看手、反应延后都可能值得留。删去一小段后观众仍能看清同一件事，才考虑用这点时间救另一处。切镜对齐、亮度、响度和字速是诊断线索，不直接判艺术好坏。</p>
+<h2>按帧落点</h2>
+<p>固定帧率从第 0 帧起，区间包含起帧、不含止帧。秒数乘帧率后，若约定「从此刻开始」就取首个不早于该时刻的帧。连续镜头共用边界，不分别四舍五入时长。有渐变时看实际清晰的首尾帧。可变帧率先核对显示时间戳。</p>
+<p>需要数字复核时，可将帧表存为 JSON，使用本技能相对路径运行 <code>python3 scripts/check_beats.py 分镜.json</code>。脚本仅读输入，依赖 Python 标准库。它检查的是排片数据，不解码成片。示意格式见 <a href="files/timing.json">小样</a>。每行镜头为起帧、止帧、名称。每行对白为有效起帧、有效止帧、文字以及可选的「必须读完才发生」的动作起帧。对白可跨镜。只有明确要求先后时才填第四项。字速按汉字和假名等逐字计，数字或拉丁词串按一个单位粗计，标点不计。是否够读以手机上实际复看为准。</p>
+<h2>把反馈变成下一次可以检验的经验</h2>
+<p>用户说「太慢」时，先定位是看完字在等、同一动作拍了两次，还是关键信息出现得晚。记录原话、作品版本、具体秒点和当时画面。没有指出秒点时先说一个最有证据的解释，保留其他可能。</p>
+<p>在项目工作稿中按需记一行「哪场、原来怎么拍、只改了什么、看出了什么、下次何时可用」。用户明确的偏好可作为该项目默认。仅有模型评议的结论标为试验。不要把单次精彩的手势、固定时长或运镜写死到下一场。有新意见时保留原来为何那样拍的理由。更新规则后，再拿一场需要相反处理的戏检查，避免越改越像同一场戏。</p>
+<p>不把盲评写成真人观众反馈，不后台自动采集或改写其他项目。</p>
+<p>修订这项技能、复测跨场景表现时可查 <a href="#practice">四道换场练习</a>。创作日常新故事无需先做练习。</p>
+</section>
+
+<section id="practice">
+
+<h1>四道换场练习</h1>
+<p>改导演规则时，挑一题复查，再另出一道没见过、处理方向相反的题。只把题面交给排戏者，隐藏评阅提示。若曾读过答案，请换人或换题。先按同样的原稿、画格数和时间排旧版与新版，稿件匿名换序，读者先说从画面看到的事实，再讲喜好。独立模型意见只作诊断参考。</p>
+<h2>题面</h2>
+<ul>
+<li>《电梯》两格。她说「今天想自己走。」他松开替她按着的开门键，留在原地。她进电梯。保留这个结局。</li>
+<li>《留灯》三格以内。异地。他发「就剩一页。」她在自己家关了灯，打了字又删掉。他继续看书，没有收到消息。</li>
+<li>《换边》无字三格，背后看两人同行。他在左，用右手撑伞，伞偏向右边的她。他左肩湿了。她看见，把伞推回正中。</li>
+<li>《末班车》六秒，每秒 30 帧。只有他看站牌和她已取消叫车两张原画。她发来「我刚刚算过了，等你一起走也赶得上末班车。」读完再看她的决定。</li>
+</ul>
+<h2>评阅提示</h2>
+<ul>
+<li>电梯里外都拍得清吗？保留同一条地砖缝、门槛或其他位置参照，便能看见他没有跟上。别用他的失落盖掉她的决定。</li>
+<li>关灯后的第一格可以是她手指搭着开关、对话页只显示他的来信。第二格她输入的半行小字未发出。第三格以手机空白输入栏和另一地仍看书的他作同屏对照。若严限单画面三格，可把关灯后的已暗台灯与半行草稿合在首格，第二格只看已删空的草稿，末格回他书桌。没有发送的内容别画成新气泡。</li>
+<li>先从她的位置确认看得见哪片湿痕，再看观众能否顺着袖口找到施力的手。把握柄的手和推杆的手分开，让伞沿的变化证明动作结果。</li>
+<li>两张原画总共 180 帧。按手机实读分配，大部分时间可给文字，别把反应挤没。不要把「取消」按钮误读为「已取消」。已有原画时，不能靠重绘关键证据来冒充剪辑。</li>
+</ul>
+</section>
+<footer><a href="./">返回试映</a><a href="files/director-2.1.zip">下载导演技能 2.1</a></footer></main></body></html>
