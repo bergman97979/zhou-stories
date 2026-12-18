@@ -27,7 +27,7 @@ textarea{width:100%;resize:vertical;min-height:80px;font:inherit;border:1px soli
 <body><main>
 <header><b>两条路　／　牵手之前</b><a href="notes.html">导演笔记</a></header>
 <section class="stage" id="viewer">
-<video id="v" controls playsinline webkit-playsinline="true" x5-playsinline="true" preload="none" src="media/a.mp4" poster="images/poster.jpg" aria-label="《两条路》试映">请直接打开下方 MP4。</video>
+<video id="v" controls playsinline webkit-playsinline="true" x5-playsinline="true" preload="none" src="mobile/a.mp4" poster="images/poster.jpg" aria-label="《两条路》试映">请直接打开下方 MP4。</video>
 <div>
 <small>雪化以后　 ·　周先生的故事</small>
 <h1>牵手之前</h1>
@@ -35,9 +35,9 @@ textarea{width:100%;resize:vertical;min-height:80px;font:inherit;border:1px soli
 <div class="controls" aria-label="选择剪法"><button data-v="0" aria-pressed="true">A 版</button><button data-v="1" aria-pressed="false">B 版</button><button data-v="2" aria-pressed="false">C 版</button></div>
 <div class="actions"><button class="go" id="play">从头播放</button><button id="key">只看最后 5 秒</button></div>
 <div class="meta"><label><input type="checkbox" id="seq"> 连播三版</label><span id="meter" aria-live="polite">A 版 · 11 秒</span></div>
-<div class="actions"><button id="film" data-v="3" aria-pressed="false">42 秒完整试剪</button><a href="media/abc.mp4">33 秒三版合辑</a></div>
-<p id="info" role="status"></p><div class="extras"><a id="direct" href="media/a.mp4">直接看视频</a><a href="#downloads">全部资料</a><a href="#send">微信扫码</a></div>
-<noscript><p>直接播放　<a href="media/a.mp4">A 版</a>　<a href="media/b.mp4">B 版</a>　<a href="media/c.mp4">C 版</a>　<a href="media/film.mp4">完整试剪</a></p></noscript>
+<div class="actions"><button id="film" data-v="3" aria-pressed="false">42 秒完整试剪</button><a href="mobile/abc.mp4">33 秒三版合辑</a></div>
+<p id="info" role="status"></p><div class="extras"><a id="direct" href="mobile/a.mp4">直接看视频</a><a href="#downloads">全部资料</a><a href="#send">微信扫码</a></div>
+<noscript><p>直接播放　<a href="mobile/a.mp4">A 版</a>　<a href="mobile/b.mp4">B 版</a>　<a href="mobile/c.mp4">C 版</a>　<a href="mobile/film.mp4">完整试剪</a></p></noscript>
 </div></section><details id="cut"><summary>看完再打开　·　三版差在哪儿</summary>
 <div class="study"><div class="duet"><figure><img loading="lazy" alt="未采用的动作，他从上方以指尖触碰" src="images/first.jpg"><figcaption>初稿　指尖触碰</figcaption></figure><figure><img loading="lazy" alt="采用的动作，他从下方接住她的手" src="images/second.jpg"><figcaption>复稿　从下方托住</figcaption></figure></div>
 <div><h2>先接住，再抬眼</h2>
@@ -69,8 +69,10 @@ textarea{width:100%;resize:vertical;min-height:80px;font:inherit;border:1px soli
 <section id="downloads" style="border-top:1px solid var(--line);padding-top:18px">
 <h2>影片与导演资料</h2>
 <div class="downloads">
-<a href="media/abc.mp4">三版合辑 · MP4<em>33 秒，按 A、B、C 顺序播放</em></a>
-<a href="media/film.mp4">完整试剪 · 手机版<em>42 秒，720 × 1280</em></a>
+<a href="mobile/abc.mp4" download="两条路-三版合辑.mp4">三版合辑 · 微信转发<em>33 秒，约 2.3 MB</em></a>
+<a href="mobile/film.mp4" download="两条路-完整试剪.mp4">完整试剪 · 微信转发<em>42 秒，约 2.7 MB</em></a>
+<a href="media/abc.mp4">三版合辑 · 高清<em>33 秒，按 A、B、C 顺序播放</em></a>
+<a href="media/film.mp4">完整试剪 · 高清<em>42 秒，720 × 1280</em></a>
 <a href="files/two-roads-1080p.mp4">完整试剪 · 原画质<em>42 秒，1080 × 1920</em></a>
 <a href="files/offline.html" download="两条路-三版离线试映.html">离线试映页<em>内含三段短片，电脑可下载保存</em></a>
 <a href="notes.html">导演练习记录<em>四场对照与两场新练习</em></a>
@@ -78,7 +80,7 @@ textarea{width:100%;resize:vertical;min-height:80px;font:inherit;border:1px soli
 <a href="files/director-2.1.zip" download>导演 Skill 2.1 · ZIP<em>含分镜范例和时间表检查工具</em></a>
 <a href="files/study.zip" download>补画与练习素材 · ZIP<em>含两张备选、提示词和审片资料</em></a>
 </div>
-<p class="k">单独看一版　<a href="media/a.mp4">A 版</a>　<a href="media/b.mp4">B 版</a>　<a href="media/c.mp4">C 版</a></p>
+<p class="k">原清晰度　<a href="media/a.mp4">A 版</a>　<a href="media/b.mp4">B 版</a>　<a href="media/c.mp4">C 版</a></p>
 </section>
 <section id="send"><div id="share">
 <a href="images/scan.png"><img alt="微信扫码打开三版试映" src="images/scan.png" loading="lazy"></a>
@@ -95,7 +97,7 @@ var current=-1,queue=[],attempt=0,pending=null,at=0;
 function choose(i) {
   current=i;
   tabs.forEach(function(t,k){t.setAttribute('aria-pressed',String(k===i))});
-  var mp4='media/'+names[i]+'.mp4';
+  var mp4='mobile/'+names[i]+'.mp4';
   video.poster=i===3?'images/film.jpg':'images/poster.jpg';
   video.src=mp4;direct.href=mp4;video.setAttribute('aria-label',labels[i]);
   meta.textContent=labels[i]+' · '+durations[i]+' 秒';
